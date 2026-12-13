@@ -81,7 +81,7 @@ export class AudioEngine {
     }
 
     // the attached castle-entrance sting (relative path — survives subpath
-    // deployments like GitHub Pages)
+    // deployments)
     void fetch('enter.mp3')
       .then((r) => r.arrayBuffer())
       .then((b) => ctx.decodeAudioData(b))

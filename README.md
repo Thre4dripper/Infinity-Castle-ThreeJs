@@ -6,7 +6,7 @@
 
 **An infinite Japanese castle that builds itself around you — and you are a crow.**
 
-[**▶ FLY IT NOW**](https://thre4dripper.github.io/Infinity-Castle-ThreeJs/) · zero installs, straight in your browser
+[**▶ FLY IT NOW**](https://infinity-castle.ijlalahmad.dev/) · zero installs, straight in your browser
 
 ![The Infinity Castle title gate](docs/screens/home.jpg)
 
@@ -100,9 +100,9 @@ Touch: joystick appears wherever your left thumb lands, right side drags to look
 
 ## Deployment
 
-Push to `main` → GitHub Actions typechecks, builds and deploys to Pages ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)). One-time setup: **Settings → Pages → Source → GitHub Actions**. `base: './'` and relative asset paths make the build work at any URL.
+Cloudflare builds and deploys `main` to [infinity-castle.ijlalahmad.dev](https://infinity-castle.ijlalahmad.dev/). GitHub Actions only typechecks and builds ([.github/workflows/ci.yml](.github/workflows/ci.yml)). `base: './'` and relative asset paths make the build work at any URL.
 
-**Moving to a custom domain** is a one-variable change. Set a repository variable `SITE_URL` (*Settings → Secrets and variables → Actions → Variables*), e.g. `https://castle.example.dev/`, and the build regenerates the canonical link, Open Graph and Twitter tags, JSON-LD, `sitemap.xml`, `robots.txt` — and writes the `CNAME` file Pages needs — all from that one value. Locally: `SITE_URL=https://castle.example.dev/ pnpm run build`.
+**Changing the domain** is a one-variable change. Set a `SITE_URL` build variable (default `https://infinity-castle.ijlalahmad.dev/`) and the build regenerates the canonical link, Open Graph and Twitter tags, JSON-LD, `sitemap.xml` and `robots.txt` from that one value. Locally: `SITE_URL=https://castle.example.dev/ pnpm run build`.
 
 ## Architecture
 

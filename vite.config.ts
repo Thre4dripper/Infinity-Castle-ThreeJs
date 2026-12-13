@@ -8,12 +8,10 @@ import { defineConfig } from 'vite';
  *
  *   SITE_URL=https://castle.example.dev/ npm run build
  *
- * or set a `SITE_URL` repository variable for the Pages workflow.
+ * or set a `SITE_URL` build variable in Cloudflare.
  */
-const SITE_URL = (process.env.SITE_URL || 'https://thre4dripper.github.io/Infinity-Castle-ThreeJs/')
+const SITE_URL = (process.env.SITE_URL || 'https://infinity-castle.ijlalahmad.dev/')
   .replace(/\/+$/, '') + '/';
-const SITE_HOST = new URL(SITE_URL).hostname;
-const IS_CUSTOM_DOMAIN = !SITE_HOST.endsWith('.github.io');
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /** Injects the site URL into index.html and emits the crawler files. */
@@ -60,11 +58,6 @@ Sitemap: ${SITE_URL}sitemap.xml
 </urlset>
 `,
       });
-      // GitHub Pages needs the domain in a CNAME file alongside the build, or
-      // an Actions deploy can drop the custom-domain setting.
-      if (IS_CUSTOM_DOMAIN) {
-        this.emitFile({ type: 'asset', fileName: 'CNAME', source: SITE_HOST + '\n' });
-      }
     },
   };
 }
