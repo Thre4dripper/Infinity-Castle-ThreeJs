@@ -1,0 +1,14 @@
+// Cloudflare Workers config. The site is fully static (no adapter):
+// `pnpm build` writes dist/, and wrangler uploads it as assets.
+// - `wrangler deploy` (main) and `wrangler preview` (other branches, e.g. PRs)
+//   both read this file; `wrangler preview` needs the `previews` block, even empty.
+// - Having this file also stops wrangler's auto-setup from running
+//   `astro add cloudflare` on deploy.
+{
+  "name": "infinity-castle-threejs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+  },
+  "previews": {},
+}
